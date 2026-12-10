@@ -1,7 +1,7 @@
 import { defineConfig } from "vitepress";
 import { head } from "./config/head";
 
-// Redirect web entry pages in the dev server; production uses 301 rules in vercel.json and public/_redirects.
+// Redirect entry pages in dev and preview. Production uses the host rules or the static HTML redirects in public/.
 const homepageRedirects = {
   "/": "/what-is-astrbot",
   "/index": "/what-is-astrbot",
@@ -42,6 +42,8 @@ export default defineConfig({
   title: "AstrBot",
   description: "AstrBot",
   head: head,
+  // Keep the Wiki entry pages from overwriting the static HTML redirects in public/.
+  srcExclude: ["zh/index.md", "en/index.md"],
   markdown: {
     lineNumbers: true,
     theme: {
@@ -266,6 +268,7 @@ export default defineConfig({
                   { text: "接收消息事件", link: "/guides/listen-message-event" },
                   { text: "发送消息", link: "/guides/send-message" },
                   { text: "插件配置", link: "/guides/plugin-config" },
+                  { text: "插件间服务调用", link: "/guides/plugin-services" },
                   {
                     text: "插件可视化视图",
                     collapsed: true,
@@ -571,6 +574,7 @@ export default defineConfig({
                   { text: "Listen to Message Events", link: "/guides/listen-message-event" },
                   { text: "Send Messages", link: "/guides/send-message" },
                   { text: "Plugin Configuration", link: "/guides/plugin-config" },
+                  { text: "Inter-plugin Service Calls", link: "/guides/plugin-services" },
                   {
                     text: "Plugin Views",
                     collapsed: true,
